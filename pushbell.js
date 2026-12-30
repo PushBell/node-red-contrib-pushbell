@@ -28,6 +28,7 @@ module.exports = function (RED) {
             Authorization: pushbellConfig.apiKey,
             'Content-Type': 'application/json',
           },
+          timeout: 30000,
         });
 
         const statusCode = result.status;
@@ -47,9 +48,29 @@ module.exports = function (RED) {
       }
     }
 
-    node.on('input', async (msg) => {
-      const { payload } = msg;
-      await createNotification(payload);
+    // node-fetch quotes invalid header values in its error messages
+    function withoutApiKey(text) {
+      const apiKey = pushbellConfig && pushbellConfig.apiKey;
+      return apiKey ? text.split(apiKey).join('***') : text;
+    }
+
+    node.on('input', async (msg, send, done) => {
+      try {
+        const { payload } = msg;
+        if (!payload || typeof payload !== 'object') {
+          throw new Error('msg.payload must be an object with title and description');
+        }
+        await createNotification(payload);
+        done();
+      } catch (error) {
+        const message = withoutApiKey(String((error && error.message) || error));
+        node.status({
+          fill: 'red',
+          shape: 'dot',
+          text: message,
+        });
+        done(new Error(message));
+      }
     });
   }
 
