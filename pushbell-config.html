@@ -6,13 +6,28 @@
         value: '',
         required: true
       },
+      // Legacy plain text key of older versions. Only kept so that existing flows
+      // continue to work until the key has been moved to the credentials below.
       apiKey: {
-        value: '',
-        required: true
+        value: ''
+      },
+    },
+    credentials: {
+      apiToken: {
+        type: 'password'
       },
     },
     label: function () {
       return this.name;
+    },
+    oneditprepare: function () {
+      const legacyKey = $('#node-config-input-apiKey').val();
+      if (legacyKey) {
+        if (!$('#node-config-input-apiToken').val()) {
+          $('#node-config-input-apiToken').val(legacyKey);
+        }
+        $('#node-config-input-apiKey').val('');
+      }
     }
   });
 </script>
@@ -23,7 +38,8 @@
         <input type="text" id="node-config-input-name">
     </div>
     <div class="form-row">
-        <label for="node-config-input-apiKey"><i class="fa fa-key"></i> API Key</label>
-        <input type="text" id="node-config-input-apiKey">
+        <label for="node-config-input-apiToken"><i class="fa fa-key"></i> API Key</label>
+        <input type="password" id="node-config-input-apiToken">
+        <input type="hidden" id="node-config-input-apiKey">
     </div>
 </script>

@@ -42,7 +42,6 @@
   {
     "id": "9da5db230813bb17",
     "type": "pushbell-config",
-    "name": "My API Key",
-    "apiKey": "replace with your own API key"
+    "name": "My API Key"
   }
 ]
