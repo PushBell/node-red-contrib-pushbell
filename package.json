@@ -24,7 +24,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MariusLang/node-red-contrib-pushbell.git"
+    "url": "git+https://github.com/PushBell/node-red-contrib-pushbell.git"
   },
   "version": "1.0.9",
   "bugs": {
